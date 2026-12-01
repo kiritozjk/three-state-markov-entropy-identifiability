@@ -1,0 +1,3 @@
+# Prior-art and contribution boundary
+
+Baake and Sumner (2024), DOI 10.1007/s00285-024-02112-w, Example 3.2 and Remark 3.3; Bauer et al. arXiv:2412.15642v2, Secs. 3.2.2-3.3, already establish embedding alias and threshold. Kolchinsky, Ohga and Ito arXiv:2605.15884v4 (2026-11-26), Thm 1 Eq 3, yields the lower entropy endpoint; Crommelin and Vanden-Eijnden (2009), DOI 10.1137/080735977, Sec 2.4 and manuscript p10 explicitly identify generator eigenvalues using two sampling intervals with irrational ratio. Candidate contribution: exact entire branch entropy image via explicit path, rational denominator entropy restriction, and synthetic exact checks. No novelty claim for known results.

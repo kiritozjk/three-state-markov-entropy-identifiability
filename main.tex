@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\hypersetup{hidelinks}
+\title{The complete entropy-production image of an equal-input three-state Markov propagator}
+\author{Jingkun Zhang\\Independent Researcher\\ORCID: 0009-0002-5055-2527}
+\date{Research note, version 0.1 --- December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A symmetric sampled transition matrix may have nonequilibrium continuous-time embeddings. We calculate the entire attainable set of dimensionless stationary entropy production for a three-state equal-input propagator with strictly positive rates. The set is either the singleton zero or zero together with a closed positive half-line. The existence threshold and positive minimum follow from known embedding and spectral-affinity results; we isolate the additional interval-realization calculation. A second exact sampling interval with rational ratio restricts the alias branches by the denominator of that ratio; an irrational ratio leaves only the equilibrium embedding.
+\end{abstract}
+\section{Problem and relation to existing work}
+Let \(Q\) be a real row generator on three states, with all six off-diagonal rates strictly positive and one channel per unordered pair. At sampling interval \(\Delta>0\), suppose the exact propagator is
+\[
+P_\rho=\Pi+\rho(I-\Pi),\quad \Pi=\mathbf1\mathbf1^\top/3,
+\quad 0<\rho<1.
+\]
+Write \(L=\Delta Q\), \(H=-\log\rho\), \(s=H/3\), and \(c_0=2\pi/\sqrt3\). Entropy \(S\) is stationary mean entropy production per first sampling interval, with natural logarithms and Boltzmann constant one; the edge-current formula is also an information-theoretic irreversibility measure. We do not equate a weather-type proxy with physical atmospheric dissipation.
+The equal-input embedding classification and the branch threshold are already established \cite{baake}. In fact, Bauer et al. \cite{bauer}, Sec. 3.2.2, Eqs. (30)--(33), exhibit exactly the equilibrium and biased uniform-ring aliases. The question here is the complete image of the entropy functional, not the existence of aliases. The recent cycle-affinity theorem \cite{cycle}, Theorem 1, Eq. (3), also yields the positive minimum as a corollary, as shown below.
+\section{All real logarithm branches}
+Since \(L\) commutes with its exponential, it commutes with \(\Pi\). The row-sum constraint gives \(L\Pi=0\), hence \(\Pi L=0\), so column sums vanish and stationarity is uniform. On the real plane of vectors with coordinate sum zero, the restriction \(B\) satisfies \(e^B=\rho I\). Its eigenvalues are \(-H+2\pi i k\), \(k\in\mathbb Z\). A nontrivial Jordan block cannot exponentiate to a scalar matrix, since its exponential retains a nonzero nilpotent part. Reality of \(B\) therefore gives either \(B=-HI\) or a conjugate pair \(-H\pm2\pi i k\) for an integer \(k\ge1\). Conversely the conjugate roots are distinct and exponentiate to the desired scalar. The real branch is uniquely \(L=H(\Pi-I)\), which has zero entropy.
+Orient the triangle cyclically. Uniform stationarity makes the forward-minus-backward rates equal on all three edges. After reversal of orientation if needed, write edge rates \(s_i+c,s_i-c\), with \(s_i>c\ge0\). Direct expansion of the characteristic polynomial gives
+\[
+\det(\lambda I-L)=\lambda[(\lambda+H)^2-V+3c^2],
+\quad V=\tfrac12\sum_{i<j}(s_i-s_j)^2,
+\quad H=\sum_i s_i.
+\]
+On branch \(k\ge1\), \(3c^2=V+(2\pi k)^2\). Thus \(s>c\ge kc_0\), or \(H>2\pi\sqrt3 k\). Conversely \(s_i=s,c=kc_0\) supplies a strictly positive generator whenever this strict inequality holds. Equality at the threshold is excluded by the positive-rate hypothesis.
+\section{Exact entropy range}
+\begin{theorem}\label{thm:range}
+For each feasible branch \(k\ge1\), the set of finite attainable entropies is \([S_k,\infty)\), with
+\[
+S_k=2kc_0\log\frac{s+kc_0}{s-kc_0}.
+\]
+Over all strictly positive generators the image is \(\{0\}\) when \(H\le2\pi\sqrt3\), and \(\{0\}\cup[S_1,\infty)\) otherwise.
+\end{theorem}
+\begin{proof}
+The current on each oriented edge is \(2c/3\), so
+\[
+S=\frac{2c}{3}\sum_{i=1}^3\log\frac{s_i+c}{s_i-c}.
+\]
+For fixed \(c>0\), the logarithm function is strictly convex in \(s_i>c\), as its second derivative is \(4cs_i/(s_i^2-c^2)^2\). Jensen's inequality bounds \(S\) below by \(2c\log[(s+c)/(s-c)]\), strictly increasing in \(c\). Thus \(S\ge S_k\), with equality at the uniform ring.
+For completeness, this lower endpoint is also a direct consequence of the existing unicyclic spectral-affinity bound \cite{cycle}. Put \(A=\sum_i\log[(s_i+c)/(s_i-c)]\). For a three-cycle the only winding number is one; Eq. (3) yields \(2\pi k/H\le\tanh(A/6)/\sqrt3\). Therefore \(A\ge3\log[(s+kc_0)/(s-kc_0)]\), and \(S=(2c/3)A\) with \(c\ge kc_0\) proves the same endpoint. The lower endpoint is not claimed as an independent new spectral bound.
+To realize the full interval, take \((s_1,s_2,s_3)=(s-t,s,s+t)\) and \(c=\sqrt{(kc_0)^2+t^2}\). Then \(V=3t^2\), and positivity holds for \(0\le t<t_*=(s^2-(kc_0)^2)/(2s)\). At zero the minimum is attained. As \(t\uparrow t_*\), the first reverse rate tends to zero while its current tends to a positive number, so \(S\to\infty\). Continuity and the intermediate value theorem attain every finite value above the endpoint. All individual entropies remain finite. The minima increase with \(k\), so union with the zero branch proves the assertion.
+\end{proof}
+\begin{figure}[ht]\centering\includegraphics[width=.83\linewidth]{figure.pdf}\caption{Entropy along a fixed-propagator branch at \(H=12\). The isolated equilibrium value is zero. The curve diverges as a reverse rate tends to zero; it is not an empirical measurement.}\end{figure}
+\section{A second exact sampling interval}
+\begin{theorem}\label{thm:two}
+Require in addition \(e^{rL}=P_{\rho^r}\) at ratio \(r>0\). If \(r\) is irrational the sole generator is equilibrium. If \(r=a/b\) in positive coprime integers, the exact entropy image is that of Theorem~\ref{thm:range} with \(c_0\) replaced by \(bc_0\).
+\end{theorem}
+\begin{proof}
+On branch \(k\), the second propagator on the plane has eigenvalues \(e^{-rH\pm 2\pi i rk}\). It is the required scalar matrix precisely when \(rk\in\mathbb Z\). No positive integer \(k\) meets this condition for irrational \(r\). For rational \(r=a/b\), the permitted branches are exactly multiples of \(b\), with smallest positive branch \(b\) if feasible. The interval construction of Theorem~\ref{thm:range} stays within that branch.
+\end{proof}
+More generally two exact matrix exponentials of a finite matrix at incommensurate positive times determine its generator uniquely. Equal exponentials at both times imply equality at every integer combination by powers and inverses, using the semigroup law for each matrix separately. These times are dense in the real line; continuity and differentiation at zero give equality of the generators. At commensurate times \(m\delta,n\delta\) with coprime integers, Bezout's identity gives the common-step exponential exactly. Crommelin and Vanden-Eijnden \cite{crommelin}, Sec. 2.4, already establish unique identification of the generator eigenvalues from paired exponential eigenvalues at two irrational-ratio sampling intervals. The dense-time argument above is a direct matrix-level observation, not a claim of a new general sampling principle. Neither argument guarantees stable recovery under noisy observations; system aliasing is an established broader topic \cite{alias}.
+\section{Verification and scope}
+Symbolic expansion verifies the characteristic polynomial exactly. Independent numerical matrix exponentials for several \(H,k,t\) agree with the target to tolerance \(10^{-12}\). For \(H=12\), on branch one:
+\begin{center}\begin{tabular}{rr}\toprule $t/t_*$ & $S$\\\midrule 0 & 21.907478\\ .9 & 26.131371\\ .99 & 31.657629\\ .99999 & 48.436678\\\bottomrule\end{tabular}\end{center}
+The original sharp minimum agrees with the established spectral-affinity theorem, and the general spectral perturbation bound of \cite{kol} is saturated at the uniform ring when specialized with its traffic constants. The more general Gu bound \cite{gu} is weaker here: in the uniform ring it gives \(S\ge(2\pi k)^2/H\), whereas \(S_k>4(2\pi k)^2/H\). Our candidate contribution is the explicit entire entropy image and its rational branch-denominator restriction, not the established embedding classification, uniform example, spectral lower bound or irrational-ratio identification principle. No claim of exhaustive prior-art exclusion is made.
+\section*{Attribution and status}
+The accountable human author is Jingkun Zhang. Astra supplied the initial construction and arguments; ChatGPT (OpenAI) independently rederived the mathematics, checked the computations, and prepared the strengthened results and manuscript. These AI tools are research collaborators, not scholarly authors. This is an internally checked mathematical research note, not an externally refereed paper or a certification of worldwide priority. The novelty screen is bounded. No empirical data were used. Original scholarly material is released under CC BY 4.0 and original code under MIT, only to the extent of rights held.
+
+\begin{thebibliography}{9}
+\bibitem{baake} M. Baake and J. Sumner, Embedding of Markov matrices for $d\le4$, J. Math. Biol. (2024), \href{https://doi.org/10.1007/s00285-024-02112-w}{doi:10.1007/s00285-024-02112-w}, Example 3.2 and Remark 3.3.
+\bibitem{bauer} Bauer, Seifert and van der Meer, Stroboscopic measurements in Markov networks: exact generator reconstruction vs. thermodynamic inference, \href{https://arxiv.org/abs/2412.15642v2}{arXiv:2412.15642v2}, Secs. 3.2.2--3.3.
+\bibitem{cycle} A. Kolchinsky, N. Ohga and S. Ito, Cycle affinity and winding localize eigenvalues of Markov generators, \href{https://arxiv.org/abs/2605.15884v4}{arXiv:2605.15884v4} (26 Nov 2026), Theorem 1, Eq. (3).
+\bibitem{kol} A. Kolchinsky, N. Ohga and S. Ito, Thermodynamic bound on spectral perturbations, with applications to oscillations and relaxation dynamics, Phys. Rev. Research 6, 013082 (2024), \href{https://doi.org/10.1103/PhysRevResearch.6.013082}{doi:10.1103/PhysRevResearch.6.013082}, Eqs. (5)--(7), (19).
+\bibitem{gu} J. Gu, Dissipation-coherence tradeoff for stochastic oscillations, Phys. Rev. E 113, 064130 (2026), \href{https://doi.org/10.1103/zxw1-zdb7}{doi:10.1103/zxw1-zdb7}, Eq. (10).
+\bibitem{alias} Inverse problems for matrix exponential in system identification: system aliasing, \href{https://arxiv.org/abs/1605.06973}{arXiv:1605.06973} (2016), abstract consulted.
+\bibitem{crommelin} D. Crommelin and E. Vanden-Eijnden, Data-based inference of generators for Markov jump processes using convex optimization, Multiscale Modeling and Simulation 7, 1751--1778 (2009), \href{https://doi.org/10.1137/080735977}{doi:10.1137/080735977}, Sec. 2.4.
+\end{thebibliography}
+\end{document}

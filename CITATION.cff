@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the versioned research note and reproducibility package."
+title: "The complete entropy-production image of an equal-input three-state Markov propagator"
+type: software
+version: "0.1"
+authors:
+  - given-names: Jingkun
+    family-names: Zhang
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+repository-code: "https://github.com/kiritozjk/three-state-markov-entropy-identifiability"
+abstract: "For strictly positive three-state Markov generators with a fixed symmetric equal-input propagator, we give a continuous explicit construction attaining every finite entropy above the known sharp branch-specific minimum. The complete image is zero alone or zero plus a positive half-line. A rational second sampling ratio restricts the attainable entropy branches by its denominator. Embedding classification, alias thresholds, spectral minimum and irrational-ratio eigenvalue identifiability are credited to prior work. Internal proof and computational verification, not peer reviewed or a worldwide novelty certification."
